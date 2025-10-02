@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Café Aroma</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <button id="burger" class="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a href="#" class="logo">
+          <span class="logo-mark">☕</span>
+          <span class="logo-text">Café Aroma</span>
+        </a>
+      </div>
+
+      <nav class="nav" id="nav">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="actions">
+        <button id="darkToggle" class="btn small">🌙</button>
+        <button id="cartBtn" class="btn small">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Hero: Fresh coffee">
+      <div class="container hero-inner">
+        <h1 class="hero-title">Fresh coffee, handcrafted daily.</h1>
+        <p class="hero-sub">Sourced responsibly · Roasted with care</p>
+      </div>
+    </section>
+
+    <section id="about" class="container card section reveal">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>About Café Aroma</h2>
+          <p>Welcome to Café Aroma, your cozy corner for freshly brewed coffee and pastries. We roast locally-sourced beans to bring a rich, balanced cup every time.</p>
+        </div>
+        <div class="about-image">
+          <img src="https://media.istockphoto.com/id/1467199060/photo/cup-of-coffee-with-smoke-and-coffee-beans-on-old-wooden-background.jpg?s=612x612&w=0&k=20&c=OnS8_6FM5ussfSGmjpDD-GofERg2UbItdxShIAA90sQ=" alt="Coffee beans and cup">
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="container card section reveal">
+      <div class="section-head">
+        <h2>Our Menu</h2>
+        <div class="filters" role="tablist" aria-label="Menu Filters">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="hot">Hot</button>
+          <button class="filter" data-filter="cold">Cold</button>
+          <button class="filter" data-filter="pastry">Pastries</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <article class="menu-item" data-id="espresso" data-price="60" data-category="hot">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=800&auto=format&fit=crop" alt="Espresso">
+          <div class="menu-body">
+            <h3>Espresso</h3>
+            <p>Rich, bold single shot.</p>
+            <div class="menu-meta">
+              <span class="price">₱60</span>
+              <button class="btn order" data-name="Espresso" data-price="60">Order Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item" data-id="latte" data-price="120" data-category="hot">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop" alt="Latte">
+          <div class="menu-body">
+            <h3>Latte</h3>
+            <p>Smooth espresso with steamed milk.</p>
+            <div class="menu-meta">
+              <span class="price">₱120</span>
+              <button class="btn order" data-name="Latte" data-price="120">Order Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item" data-id="icedlatte" data-price="140" data-category="cold">
+          <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=800&auto=format&fit=crop" alt="Iced Latte">
+          <div class="menu-body">
+            <h3>Iced Latte</h3>
+            <p>Chilled with milk and ice.</p>
+            <div class="menu-meta">
+              <span class="price">₱140</span>
+              <button class="btn order" data-name="Iced Latte" data-price="140">Order Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item" data-id="cappuccino" data-price="130" data-category="hot">
+          <img src="https://images.unsplash.com/photo-1510626176961-4b57d4fbad03?q=80&w=800&auto=format&fit=crop" alt="Cappuccino">
+          <div class="menu-body">
+            <h3>Cappuccino</h3>
+            <p>Espresso topped with frothy foam.</p>
+            <div class="menu-meta">
+              <span class="price">₱130</span>
+              <button class="btn order" data-name="Cappuccino" data-price="130">Order Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item" data-id="croissant" data-price="90" data-category="pastry">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=800&auto=format&fit=crop" alt="Croissant">
+          <div class="menu-body">
+            <h3>Butter Croissant</h3>
+            <p>Buttery, flaky pastry.</p>
+            <div class="menu-meta">
+              <span class="price">₱90</span>
+              <button class="btn order" data-name="Butter Croissant" data-price="90">Order Now</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="container card section reveal">
+      <h2>Contact</h2>
+      <form id="contactForm" class="contact-form" novalidate>
+        <div id="contact" class="card">
+          <h3><p>Email: <a href="mailto:baltazarreboquio@gmail.com">baltazarreboquio@gmail.com</a></p></h3>
+          <h3><p>Phone: <a href="tel:09708211181">09708211181</a></p></h3>
+        </div>        
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Café Aroma • Made with ❤️</small>
+    </div>
+  </footer>
+  
+  <div id="cartModal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <header class="modal-head">
+        <h3>Your Cart</h3>
+        <button id="closeCart" class="btn small">Close</button>
+      </header>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total">Total: ₱<span id="cartTotal">0</span></div>
+        <button id="checkout" class="btn">Checkout</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
